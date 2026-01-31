@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  isode_omega:
+    build: .
+    container_name: isode_omega
+    restart: on-failure
+    restart_policy:
+      delay: 5s
+      max_attempts: 5
+    volumes:
+      - ./logs:/home/isode/app/logs
+    environment:
+      - ENABLE_EXPANSION=false
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8000/status || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+    command: ["--run-mode", "supervised-loop", "--iterations", "100"]

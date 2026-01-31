@@ -1,0 +1,5 @@
+apiVersion: v2
+name: isode-omega
+description: Helm chart for Isode Omega System
+version: 1.0.0
+appVersion: "1.0.0-omega"

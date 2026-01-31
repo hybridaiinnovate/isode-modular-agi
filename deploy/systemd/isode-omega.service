@@ -1,0 +1,22 @@
+[Unit]
+Description=Isode Omega System
+After=network.target
+
+[Service]
+Type=simple
+User=isode
+WorkingDirectory=/opt/isode/app
+EnvironmentFile=/etc/isode/isode.env
+ExecStart=/usr/bin/python3 /opt/isode/app/main.py --run-mode supervised-loop --iterations 0
+Restart=on-failure
+RestartSec=5
+StartLimitBurst=3
+StartLimitIntervalSec=60
+StandardOutput=append:/var/log/isode/isode.log
+StandardError=append:/var/log/isode/isode.err
+
+# HealthCheck script (simple):
+# ExecStartPre=/bin/sh -c 'curl -fsS http://127.0.0.1:8000/status || exit 1'
+
+[Install]
+WantedBy=multi-user.target

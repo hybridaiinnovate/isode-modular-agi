@@ -1,0 +1,10 @@
+[
+  {
+    "id": "omega_decision_trace_20260131",
+    "type": "decision_trace",
+    "file": "logs/omega_decision_trace_20260131.json",
+    "timestamp": "2026-01-31T03:11:58.692Z",
+    "summary": "Mass expansion executed; 3 nodes grafted (local_cpu_1, gpu_cluster, cloud_api).",
+    "tags": ["expansion", "graft", "decision_trace"]
+  }
+]

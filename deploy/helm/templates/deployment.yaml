@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "isode-omega.fullname" . }}
+  labels:
+    app: {{ include "isode-omega.name" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "isode-omega.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "isode-omega.name" . }}
+    spec:
+      containers:
+        - name: isode-omega
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          args: ["--iterations", "0"]
+          resources:
+            limits:
+              cpu: "{{ .Values.resources.limits.cpu }}"
+              memory: "{{ .Values.resources.limits.memory }}"
+          volumeMounts:
+            - name: logs
+              mountPath: /home/isode/app/logs
+      volumes:
+        - name: logs
+          emptyDir: {}

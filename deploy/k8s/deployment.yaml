@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: isode-omega
+  labels:
+    app: isode-omega
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: isode-omega
+  template:
+    metadata:
+      labels:
+        app: isode-omega
+    spec:
+      containers:
+        - name: isode-omega
+          image: isode-omega:1.0
+          args: ["--iterations", "0"]
+          resources:
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: logs
+              mountPath: /home/isode/app/logs
+      volumes:
+        - name: logs
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: isode-omega
+spec:
+  selector:
+    app: isode-omega
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP
